@@ -1,0 +1,61 @@
+# Continuous Integration: every push and pull request to main is tested automatically.
+# Continuous Deployment: once the code is on main, Render (render.yaml) redeploys the live site.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    # A throwaway MongoDB just for the tests (the live site uses MongoDB Atlas)
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+
+    env:
+      MONGODB_URI: mongodb://localhost:27017/Portfolio
+      JWT_SECRET: ci-test-secret
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Install server packages
+        run: npm install
+
+      - name: Install client packages
+        run: npm --prefix client install
+
+      - name: Unit tests (Vitest)
+        run: npm --prefix client test
+
+      - name: Production build
+        run: npm --prefix client run build
+
+      - name: End-to-end tests (Cypress)
+        uses: cypress-io/github-action@v7.4.10
+        with:
+          working-directory: client
+          install: false
+          start: node ../server.js
+          wait-on: 'http://localhost:3000/api'
+          config: baseUrl=http://localhost:3000
+          spec: cypress/e2e/*.cy.js
+
+      - name: Save Cypress videos
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cypress-videos
+          path: client/cypress/videos
+          if-no-files-found: ignore

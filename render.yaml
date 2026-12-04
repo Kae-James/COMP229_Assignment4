@@ -1,0 +1,21 @@
+# Render Blueprint – one web service runs the Express API and serves the built React app.
+# Render rebuilds and redeploys automatically every time code is pushed/merged to main (CD).
+services:
+  - type: web
+    name: kaelyn-james-portfolio
+    runtime: node
+    plan: free
+    branch: main
+    autoDeploy: true
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: CYPRESS_INSTALL_BINARY   # tests don't run on the server, so skip the large Cypress download
+        value: "0"
+      - key: MONGODB_URI              # paste your MongoDB Atlas connection string in the Render dashboard
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true

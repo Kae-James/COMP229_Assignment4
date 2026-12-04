@@ -1,0 +1,39 @@
+{
+  "name": "myportfolio",
+  "version": "1.0.0",
+  "description": "COMP229 Assignment 4 - Full Stack Portfolio (React, Node.js, Express, MongoDB, JWT) - tested and deployed",
+  "type": "module",
+  "main": "server.js",
+  "author": "Kaelyn James",
+  "license": "MIT",
+  "scripts": {
+    "start": "node server.js",
+    "server": "nodemon server.js",
+    "client": "npm --prefix client run vite",
+    "dev": "npm --prefix client run dev",
+    "build": "npm --prefix client install --include=dev && npm --prefix client run build",
+    "install-all": "npm install && npm --prefix client install",
+    "test": "npm --prefix client test",
+    "cy:open": "npm --prefix client run cy:open",
+    "cy:run": "npm --prefix client run cy:run"
+  },
+  "dependencies": {
+    "body-parser": "^1.20.9",
+    "compression": "^1.8.2",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^4.22.3",
+    "express-jwt": "^8.5.1",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "lodash": "^4.18.1",
+    "mongoose": "^8.24.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
