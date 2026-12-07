@@ -11,6 +11,8 @@ export default function Home() {
         <strong>Mission Statement:</strong> I strive to be healthy, happy, and successful in all that I do. I stay driven by an analytical mind and detail-oriented approach to building fabulous web applications, object-oriented software, and intelligent data solutions using current technologies.
       </p>
 
+      <p className="update-note">My portfolio is now deployed on Render successfully!</p>
+
       <div className="cta-buttons">
         <Link to="/about" className="btn">Learn More About Me</Link>
         <Link to="/projects" className="btn btn-secondary">View My Projects</Link>
